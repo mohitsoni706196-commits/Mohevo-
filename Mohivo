@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohevo | Ultra Luxury</title>
+
+<style>
+:root{
+  --charcoal:#0f0f0f;
+  --gold:#C6A75E;
+  --gold-soft:#e5d19a;
+  --offwhite:#f8f8f8;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  scroll-behavior:smooth;
+}
+
+body{
+  background:var(--charcoal);
+  color:var(--offwhite);
+  overflow-x:hidden;
+}
+
+/* Ambient Background */
+body::before{
+  content:"";
+  position:fixed;
+  width:600px;
+  height:600px;
+  background:radial-gradient(circle,var(--gold) 0%,transparent 70%);
+  opacity:0.05;
+  top:-200px;
+  right:-200px;
+  animation:float 8s ease-in-out infinite alternate;
+  z-index:-1;
+}
+
+@keyframes float{
+  from{transform:translateY(0);}
+  to{transform:translateY(40px);}
+}
+
+/* Header */
+header{
+  position:fixed;
+  width:100%;
+  top:0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 25px;
+  backdrop-filter: blur(20px);
+  background: rgba(20,20,20,0.55);
+  border-bottom:1px solid rgba(255,255,255,0.05);
+  z-index:1000;
+}
+
+.logo{
+  font-weight:600;
+  letter-spacing:3px;
+  color:var(--gold);
+  font-size:1.3rem;
+}
+
+nav{
+  position:fixed;
+  top:0;
+  right:-100%;
+  height:100%;
+  width:70%;
+  background:#111;
+  display:flex;
+  flex-direction:column;
+  padding-top:100px;
+  transition:0.5s ease;
+}
+
+nav a{
+  padding:18px 30px;
+  color:var(--offwhite);
+  text-decoration:none;
+  font-size:1.1rem;
+  transition:0.3s;
+}
+
+nav a:hover{
+  color:var(--gold);
+}
+
+nav.active{ right:0; }
+
+.hamburger{
+  font-size:1.5rem;
+  cursor:pointer;
+}
+
+.cart-badge{
+  background:var(--gold);
+  color:black;
+  padding:2px 7px;
+  border-radius:50px;
+  font-size:0.8rem;
+  margin-left:5px;
+}
+
+/* Hero */
+.hero{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  padding:20px;
+}
+
+.hero h1{
+  font-size:2.5rem;
+  opacity:0;
+  transform:translateY(30px);
+  animation:fadeUp 1.2s ease forwards 0.3s;
+}
+
+.hero p{
+  margin:20px 0;
+  opacity:0;
+  animation:fadeUp 1.2s ease forwards 0.6s;
+}
+
+@keyframes fadeUp{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.btn{
+  padding:12px 32px;
+  border-radius:40px;
+  border:none;
+  cursor:pointer;
+  font-weight:600;
+  background:linear-gradient(45deg,var(--gold),var(--gold-soft));
+  color:black;
+  transition:0.4s ease;
+}
+
+.btn:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 20px rgba(198,167,94,0.4);
+}
+
+/* Products */
+.products{
+  padding:120px 20px 80px;
+}
+
+.grid{
+  display:grid;
+  gap:40px;
+}
+
+.product{
+  background:rgba(255,255,255,0.03);
+  border-radius:25px;
+  padding:20px;
+  backdrop-filter: blur(12px);
+  transition:0.4s ease;
+  opacity:0;
+  transform:translateY(40px);
+}
+
+.product.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.product:hover{
+  transform:translateY(-8px);
+}
+
+.product img{
+  width:100%;
+  border-radius:20px;
+  transition:0.4s;
+}
+
+.product:hover img{
+  transform:scale(1.05);
+}
+
+.product h3{
+  margin:15px 0 5px;
+}
+
+footer{
+  padding:60px 20px;
+  background:#0c0c0c;
+  text-align:center;
+  font-size:0.9rem;
+}
+
+footer h3{
+  color:var(--gold);
+  margin-bottom:15px;
+}
+
+/* Desktop */
+@media(min-width:768px){
+
+  nav{
+    position:static;
+    flex-direction:row;
+    height:auto;
+    width:auto;
+    padding:0;
+  }
+
+  .hamburger{ display:none; }
+
+  .grid{
+    grid-template-columns:repeat(3,1fr);
+  }
+
+  .hero h1{
+    font-size:3.5rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">MOHEVO</div>
+  <div class="hamburger" onclick="toggleMenu()">☰</div>
+  <nav id="nav">
+    <a href="#">Home</a>
+    <a href="#shop">Shop</a>
+    <a href="cart.html">Cart <span class="cart-badge" id="cartCount">0</span></a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Luxury, Reimagined</h1>
+  <p>Precision crafted. Timeless elegance.</p>
+  <button class="btn" onclick="scrollToShop()">Explore Collection</button>
+</section>
+
+<section class="products" id="shop">
+  <div class="grid">
+
+    <div class="product">
+      <img src="https://sandbox:/mnt/data/1.png">
+      <h3>Signature Jacket</h3>
+      <p>₹4,999</p>
+      <button class="btn" onclick="addToCart('Signature Jacket',4999)">Add</button>
+    </div>
+
+    <div class="product">
+      <img src="https://sandbox:/mnt/data/0.png">
+      <h3>Elite Watch</h3>
+      <p>₹8,499</p>
+      <button class="btn" onclick="addToCart('Elite Watch',8499)">Add</button>
+    </div>
+
+    <div class="product">
+      <img src="https://picsum.photos/400/500?3">
+      <h3>Royal Sneakers</h3>
+      <p>₹6,299</p>
+      <button class="btn" onclick="addToCart('Royal Sneakers',6299)">Add</button>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <h3>Contact</h3>
+  <p>Name: Mohevo Luxury Pvt Ltd</p>
+  <p>Phone: +91 706196XXXX</p>
+  <p>Address: Ranibagi,Ramgarh, Jharkhand, India</p>
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById("nav").classList.toggle("active");
+}
+
+function scrollToShop(){
+  document.getElementById("shop").scrollIntoView();
+}
+
+/* Reveal Animation */
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+    }
+  });
+});
+
+document.querySelectorAll(".product").forEach(el=>{
+  observer.observe(el);
+});
+
+/* Cart Logic */
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+updateCartCount();
+
+function addToCart(name,price){
+  cart.push({name,price,qty:1});
+  localStorage.setItem("cart",JSON.stringify(cart));
+  updateCartCount();
+}
+
+function updateCartCount(){
+  document.getElementById("cartCount").innerText = cart.length;
+}
+</script>
+
+</body>
+</html>
